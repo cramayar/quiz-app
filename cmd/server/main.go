@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"time"
 )
 
 const (
@@ -26,7 +27,7 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 	response := map[string]string{
 		"status":    "ok",
 		"version":   "1.0.0",
-		"timestamp": "2026-04-29T21:59:00Z",
+		"timestamp": time.Now().UTC().Format(time.RFC3339),
 	}
 
 	// Send JSON response
