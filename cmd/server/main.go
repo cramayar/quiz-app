@@ -7,13 +7,17 @@ import (
 	"net/http"
 )
 
+const (
+	Port = ":8080"
+)
+
 func main() {
 	// Health endpoint
 	http.HandleFunc("/health", healthHandler)
 
 	// Start server
-	fmt.Println("Server starting on :8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	fmt.Printf("Server starting on %s\n", Port)
+	log.Fatal(http.ListenAndServe(Port, nil))
 }
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
